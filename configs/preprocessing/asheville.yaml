@@ -1,0 +1,72 @@
+# Preprocessing configuration for Asheville, NC
+# This config controls watershed selection, feature extraction, and ground truth processing
+
+# Required - Location identification
+location:
+  name: "asheville"                    # Human-readable name (used as folder identifier)
+  latitude: 35.6185                    # Seed watershed latitude
+  longitude: -82.6336                  # Seed watershed longitude
+
+# Optional - Watershed Selection
+watershed:
+  n_neighbors: 5                       # Number of neighboring watersheds (total = n_neighbors + 1)
+  level: 12                            # BasinATLAS hierarchy level (1-12, default 12)
+
+# Optional - OPERA DSWx Ground Truth Data
+dswx:
+  enabled: true                        # Whether to process DSWx water extent time series
+  start_date: "2024-09-01"             # Start date for DSWx query (YYYY-MM-DD)
+  end_date: null                       # End date (null = today)
+
+# Optional - Reference Resolution
+resolution:
+  type: "DEM"                          # "DEM" (30m) or "LULC" (10m)
+
+# Optional - Physical Features Configuration
+features:
+  # Digital Elevation Model features
+  dem:
+    enabled: true
+    elevation: true                    # Base elevation
+    anomaly_windows: [3, 7, 15, 31]           # Elevation anomaly (local - median)
+    anomaly_inverse_windows: [5, 9, 17, 33]  # Inverse elevation anomaly
+    anomaly_relative_windows: [7, 19, 35]    # Relative elevation anomaly
+
+  # Height Above Nearest Drainage
+  hand:
+    enabled: true
+
+  # Land Use/Land Cover features
+  lulc:
+    enabled: true
+    modal_windows: [3, 9, 27, 81]            # Most common LULC class in neighborhood
+    built_area_windows: [3, 9, 27]           # Built area ratio in neighborhood
+
+  # Soil texture features (SoilGrids 2.0)
+  soil:
+    enabled: true
+    variables:
+      - "CLAY_0_TO_5CM"
+      - "CLAY_30_TO_60CM"
+      - "SAND_5_TO_15CM"
+      - "SAND_60_TO_100CM"
+      - "SILT_15_TO_30CM"
+      - "SILT_100_TO_200CM"
+
+# Optional - Time Series Features Configuration
+timeseries:
+  # Streamflow predictions
+  streamflow:
+    enabled: true
+    include_subwatershed: true         # Local watershed streamflow
+    include_river_basin: true          # Basin-scale streamflow
+    rolling_windows: [2, 4, 8, 16, 32] # Days for rolling mean aggregation
+
+  # Climate/weather variables
+  climate:
+    enabled: true
+    variables:
+      - "t2m"                          # 2-meter temperature
+      - "tp"                           # Total precipitation
+      - "ssrd"                         # Surface solar radiation downwards
+    rolling_windows: [3, 9]            # Days for rolling mean (t2m, tp only)

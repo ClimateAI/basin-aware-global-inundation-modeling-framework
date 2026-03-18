@@ -1,0 +1,35 @@
+# Training configuration for Chapel Hill, NC
+# This config controls model selection and hyperparameters
+
+# Required - Location identification (must match preprocessing config)
+location:
+  name: "chapel_hill"                  # Must match preprocessing config name
+
+# Optional - Model Selection
+model:
+  type: "xgboost"                      # Options: xgboost, xgboost_traditional, xgboost_weather,
+                                       #          random_forest, mlp_film, tabnet, glm
+
+# XGBoost Hyperparameters (used when model.type starts with "xgboost")
+xgboost:
+  n_estimators: 320                    # Number of boosting rounds
+  max_depth: 8                         # Maximum tree depth
+  learning_rate: 0.1                   # Boosting learning rate
+  subsample: 0.8                       # Row subsampling ratio
+  colsample_bytree: 0.8                # Column subsampling ratio
+  min_child_weight: 3                  # Minimum child weight
+  gamma: 0.1                           # Minimum loss reduction for split
+  reg_alpha: 0.05                      # L1 regularization
+  reg_lambda: 1.0                      # L2 regularization
+  tune_hyperparameters: false          # Enable RandomizedSearchCV tuning
+  n_tuning_iterations: 20              # Number of tuning iterations
+
+# Training Configuration (applies to all models)
+training:
+  n_folds: 5                           # Number of CV folds
+  seed: 42                             # Random seed
+  force_test_ws: "Lat_35.9167_Lon_-78.9937"  # Chapel Hill seed watershed as test set
+  use_adaptive_sampling: true          # Enable adaptive class balancing
+  min_target_rate: 0.05                # Minimum positive class rate
+  max_target_rate: 0.50                # Maximum positive class rate
+  max_pixels_per_watershed: 200000     # Max pixels sampled per watershed

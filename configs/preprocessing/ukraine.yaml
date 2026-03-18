@@ -1,0 +1,49 @@
+# Preprocessing configuration for Ukraine (EMSR444)
+location:
+  name: "ukraine"
+  latitude: 48.1747
+  longitude: 23.3978
+watershed:
+  n_neighbors: 5
+  level: 12
+dswx:
+  enabled: true
+  start_date: "2017-01-01"
+  end_date: null
+resolution:
+  type: "DEM"
+features:
+  dem:
+    enabled: true
+    elevation: true
+    anomaly_windows: [3, 7, 15, 31]
+    anomaly_inverse_windows: [5, 9, 17, 33]
+    anomaly_relative_windows: [7, 19, 35]
+  hand:
+    enabled: true
+  lulc:
+    enabled: true
+    modal_windows: [3, 9, 27, 81]
+    built_area_windows: [3, 9, 27]
+  soil:
+    enabled: true
+    variables:
+      - "CLAY_0_TO_5CM"
+      - "CLAY_30_TO_60CM"
+      - "SAND_5_TO_15CM"
+      - "SAND_60_TO_100CM"
+      - "SILT_15_TO_30CM"
+      - "SILT_100_TO_200CM"
+timeseries:
+  streamflow:
+    enabled: true
+    include_subwatershed: true
+    include_river_basin: true
+    rolling_windows: [2, 4, 8, 16, 32]
+  climate:
+    enabled: true
+    variables:
+      - "t2m"
+      - "tp"
+      - "ssrd"
+    rolling_windows: [3, 9]

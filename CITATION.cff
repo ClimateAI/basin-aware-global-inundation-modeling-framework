@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated paper."
+title: "A Basin-Aware Global Framework for Computationally Efficient Surface Water Inundation Prediction"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/climateai/basin-aware-global-inundation-modeling-framework"
+authors:
+  - family-names: "Tashie"
+    given-names: "Arik M."
+    email: "arik@climate.ai"
+    affiliation: "ClimateAi"
+  - family-names: "Gerg"
+    given-names: "Isaac D."
+    email: "a@climate.ai"
+    affiliation: "ClimateAi"
+  - family-names: "Koester"
+    given-names: "Evan"
+    email: "evan@climate.ai"
+    affiliation: "ClimateAi"
+  - family-names: "Hoyos"
+    given-names: "Carlos D."
+    affiliation: "ClimateAi"
+  - family-names: "Galindo"
+    given-names: "Eduardo"
+    affiliation: "ClimateAi"
+  - family-names: "Farnham"
+    given-names: "David J."
+    email: "david.f@climate.ai"
+    affiliation: "ClimateAi"
+keywords:
+  - inundation
+  - flood
+  - forecasting
+  - machine-learning
+  - bias
+  - remote-sensing
+  - xgboost
+  - surface-water
+preferred-citation:
+  type: article
+  title: "A Basin-Aware Global Framework for Computationally Efficient Surface Water Inundation Prediction"
+  authors:
+    - family-names: "Tashie"
+      given-names: "Arik M."
+    - family-names: "Gerg"
+      given-names: "Isaac D."
+    - family-names: "Koester"
+      given-names: "Evan"
+    - family-names: "Hoyos"
+      given-names: "Carlos D."
+    - family-names: "Galindo"
+      given-names: "Eduardo"
+    - family-names: "Farnham"
+      given-names: "David J."

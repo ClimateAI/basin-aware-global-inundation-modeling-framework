@@ -1,0 +1,68 @@
+# Training configuration for Asheville, NC
+# This config controls model selection and hyperparameters
+
+# Required - Location identification (must match preprocessing config)
+location:
+  name: "asheville"                    # Must match preprocessing config name
+
+# Optional - Model Selection
+model:
+  type: "xgboost"                      # Options: xgboost, xgboost_traditional, xgboost_weather,
+                                       #          random_forest, mlp_film, tabnet, glm
+
+# XGBoost Hyperparameters (used when model.type starts with "xgboost")
+xgboost:
+  n_estimators: 320                    # Number of boosting rounds
+  max_depth: 8                         # Maximum tree depth
+  learning_rate: 0.1                   # Boosting learning rate
+  subsample: 0.8                       # Row subsampling ratio
+  colsample_bytree: 0.8                # Column subsampling ratio
+  min_child_weight: 3                  # Minimum child weight
+  gamma: 0.1                           # Minimum loss reduction for split
+  reg_alpha: 0.05                      # L1 regularization
+  reg_lambda: 1.0                      # L2 regularization
+  tune_hyperparameters: false          # Enable RandomizedSearchCV tuning
+  n_tuning_iterations: 20              # Number of tuning iterations
+
+# Random Forest Hyperparameters (used when model.type = "random_forest")
+random_forest:
+  n_estimators: 460                    # Number of trees
+  max_depth: 30                        # Maximum tree depth
+  min_samples_split: 3                 # Minimum samples for split
+  max_features: 0.7                    # Features per split (fraction)
+  tune_hyperparameters: false          # Enable RandomizedSearchCV tuning
+
+# MLP+FiLM Hyperparameters (used when model.type = "mlp_film")
+mlp_film:
+  hidden_dims: [256, 128, 64]          # Hidden layer dimensions
+  dropout: 0.3                         # Dropout rate
+  epochs: 30                           # Training epochs
+  batch_size: 512                      # Batch size
+  learning_rate: 0.001                 # Learning rate
+  use_film: true                       # Enable FiLM conditioning
+  focal_loss: true                     # Use focal loss for imbalance
+
+# TabNet Hyperparameters (used when model.type = "tabnet")
+tabnet:
+  n_d: 64                              # Feature dimension
+  n_a: 64                              # Attention dimension
+  n_steps: 5                           # Decision steps
+  epochs: 50                           # Training epochs
+  batch_size: 2048                     # Batch size
+  learning_rate: 0.02                  # Learning rate
+
+# GLM Hyperparameters (used when model.type = "glm")
+glm:
+  penalty: "l1"                        # Regularization type (l1, l2, elasticnet)
+  C: 0.006                             # Regularization strength (inverse)
+  solver: "saga"                       # Solver algorithm
+  max_iter: 2000                       # Maximum iterations
+
+# Training Configuration (applies to all models)
+training:
+  n_folds: 5                           # Number of CV folds
+  seed: 42                             # Random seed
+  use_adaptive_sampling: true          # Enable adaptive class balancing
+  min_target_rate: 0.05                # Minimum positive class rate
+  max_target_rate: 0.50                # Maximum positive class rate
+  max_pixels_per_watershed: 200000     # Max pixels sampled per watershed

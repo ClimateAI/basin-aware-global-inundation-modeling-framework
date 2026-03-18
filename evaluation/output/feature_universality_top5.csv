@@ -1,0 +1,19 @@
+feature,n_basins_top_n,basins
+most_common_lulc_neighbor_3x3,7,"Greece,Madagascar,Pakistan,Spain,Uganda,Ukraine,United Kingdom"
+most_common_lulc_neighbor_9x9,6,"Greece,Pakistan,Spain,Uganda,Ukraine,United Kingdom"
+IO_LULC,4,"Greece,Spain,Uganda,United Kingdom"
+HAND,3,"Pakistan,Togo,Ukraine"
+elevation_anomaly_31x31,3,"Pakistan,Uganda,Ukraine"
+elevation_anomaly_7x7,3,"Madagascar,Togo,Ukraine"
+subwatershed_streamflow_pred,2,"Madagascar,Spain"
+elevation,2,"Greece,Togo"
+CLAY_30_TO_60CM,1,Togo
+elevation_anomaly_15x15,1,Madagascar
+elevation_anomaly_inverse_5x5,1,Greece
+elevation_anomaly_inverse_17x17,1,United Kingdom
+ratio_upslope_area_9x9,1,Uganda
+river_basin_streamflow_pred_16,1,Spain
+subwatershed_streamflow_pred_4,1,Togo
+subwatershed_t2m_9,1,Madagascar
+subwatershed_tp_3,1,Pakistan
+subwatershed_tp_9,1,United Kingdom

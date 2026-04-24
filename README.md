@@ -65,6 +65,10 @@ basin-aware-global-inundation-modeling-framework/
 |-- figures/                          # Figure generation (paper figures)
 |   +-- Figures.ipynb                 #   All publication figures
 |
+|-- publicity/                        # Outreach visuals accompanying the paper
+|   |-- i5-build.py                   #   Builds the "I5" hero image: label-noise robustness (Section 3.2, Fig 6)
+|   +-- i5-hero.png                   #   Rendered hero image
+|
 |-- streamflow/                       # Streamflow prediction interface (Section 2.2)
 |   |-- processAllStreamflowDataForTraining.py
 |   +-- runStreamflowPrediction.py
